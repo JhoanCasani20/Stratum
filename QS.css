@@ -1,0 +1,459 @@
+/* RESET GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0; /* Quita márgenes por defecto */
+  background-color: #0c2837; /* fondo azul oscuro translúcido */
+  justify-content: center; /* Centra horizontalmente */
+}
+
+/* HEADER */
+header {
+  background-color: #ecdbcc;
+  color: #111;
+  padding: 10px 30px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header.scroll-activo {
+  background-color: #ecdbcc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* CONTENIDO HEADER */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-stratum {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+  display: flex;
+  gap: 30px;
+}
+
+.navegacion a {
+  position: relative;
+  color: #111;
+  background: none;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+.navegacion a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #111;
+  transition: width 0.3s ease;
+}
+
+.navegacion a:hover {
+  color: #ff0000;
+}
+
+.navegacion a:hover::after {
+  width: 100%;
+}
+
+
+/* BANNER */
+.banner {
+  padding-top: 250px;   /* espacio desde el header */
+  padding-bottom: 150px; /* espacio inferior */
+  background-color: transparent;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* puede ser 'contain' si prefieres ver todo */
+  display: block;
+}
+/*QUIENES SOMOS CONTENEDOR*/
+.contenedor-principal {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background-color: #f7cbb3; /* fondo claro */
+}
+
+.caja-contenido {
+  background: #f7cbb3;
+  padding: 30px;
+  border: 0px solid #f7cbb3,;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px #ffdab9;
+  max-width: 1200px;
+  width: 100%;
+  margin: 40px auto;
+}
+
+.imagen-con-texto {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.imagen {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.550); /* Aumenta el valor para más opacidad */
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 1;
+}
+.texto-encima {
+  position: absolute;
+  top: 50%;
+  right: 40px; /* distancia desde el borde derecho de la imagen */
+  transform: translateY(-50%);
+  background-color: rgba(32, 5, 75, 0.35); /* fondo oscuro semitransparente */
+  color: white;
+  padding: 20px;
+  border-radius: 19px;
+  max-width: 475px;
+  text-align: center; /* centra título y párrafo dentro del cuadro */
+  z-index: 2;
+}
+.texto-encima h2 {
+  margin-bottom: 25px;
+  font-size: 55px;
+}
+.moon {
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+/*/---------------------Collage--------------------------/*/
+.crawler {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* ocupa toda la altura del viewport */
+  padding: 40px;      /* deja espacio alrededor para que se vea el fondo */
+  box-sizing: border-box;
+}
+
+.collage {
+  position: relative;
+  width: 2050px;
+  height: 900px;
+  background: linear-gradient(135deg, #f7cbb3, #f9f9f9); /* fondo más elegante */
+  border: 4px solid #333; /* borde más fuerte */
+  border-radius: 20px; /* esquinas redondeadas */
+  box-shadow:
+  inset 0 0 0 4px #d4cbb3,   /* borde interior tipo madera clara/dorado viejo */
+  0 6px 12px rgba(0, 0, 0, 0.25); /* sombra exterior sutil */  
+  overflow: hidden;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Estilos individuales de cada imagen basados en la forma del collage */
+.collage img {
+  position: absolute;
+  object-fit: cover;
+  border: 4px solid #db9f6d;           /* marco blanco estilo galería */
+  box-shadow: 30px 4px 8px rgba(0, 0, 0, 0.2); /* profundidad ligera */
+  border-radius: 8px;               /* bordes suaves, modernos */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+.collage img:hover {
+  transform: scale(1.03);           /* sutil zoom al pasar el mouse */
+  z-index: 2;                       /* se eleva sobre las demás */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+/* Ajustes individuales para replicar las ubicaciones del boceto */
+/* Imagen superior izquierda */
+#prueba1 {
+  top: 10px;
+  left: 10px;
+  width: calc(30% - 15px);
+  height: calc(45% - 7px);
+}
+
+/* Imagen inferior izquierda */
+#prueba3 {
+  top: calc(50% + 5px);
+  left: 10px;
+  width: calc(30% - 15px);
+  height: calc(48% - 7px);
+}
+
+/* Imagen central vertical */
+#parche {
+  top: 10px;
+  left: calc(32% + 5px);
+  width: calc(36% - 10px);
+  height: calc(100% - 20px); /* respeta padding top y bottom */
+}
+
+/* Imagen superior derecha */
+#prueba4 {
+  top: 10px;
+  left: calc(70% + 5px);
+  width: calc(30% - 15px);
+  height: calc(48% - 7px);
+}
+
+/* Imagen inferior derecha */
+#prueba5 {
+  top: calc(50% + 5px);
+  left: calc(70% + 5px);
+  width: calc(30% - 15px);
+  height: calc(48% - 7px);
+}
+/*-------------------FUNDADORES------------------*/
+.draxter {
+  width: 100%;
+  padding: 60px 40px;
+  box-sizing: border-box;
+}
+
+.boxing {
+  text-align: center;
+  background-color: #ecdbcc; /* fondo muy claro y suave */
+  padding-top: 12px;
+  margin-bottom: 40px;
+}
+
+.boxing h2 {
+  font-size: 32px;
+  font-family: 'Georgia', serif;
+  color: #2e2e2e;
+  letter-spacing: 2px;
+  border-bottom: 2px solid #ccc;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.galeria {
+  display: flex;          /* Esto hace que los hijos se alineen en fila */
+  gap: 20px;              /* Espacio entre imágenes */
+  justify-content: space-between; /* Distribuye las imágenes con espacio */
+  flex-wrap: nowrap;      /* Para que no se vayan a la siguiente línea */
+  max-width: 1200px;      /* Máximo ancho deseado */
+  margin: 0 auto;         /* Centra la galería */
+  border-radius: 10px;
+  overflow: hidden;
+}
+.image-container {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 0;          /* Hace que cada contenedor crezca igual */
+  max-width: 33.33%;    /* Cada uno máximo un tercio del contenedor */
+  border-radius: 10px;
+}
+.fundador-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  object-fit: cover;
+  aspect-ratio: 2 / 3; /* imagen vertical, ajústalo si quieres */
+}
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.overlay-text {
+  color: #fff;
+  text-align: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.image-container:hover .fundador-img {
+  opacity: 0.5;
+  transform: scale(1.03);
+}
+.image-container:hover .overlay {
+  opacity: 1;
+}
+.image-container:hover .overlay-text {
+  transform: translateY(0);
+  opacity: 1;
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+body {
+  opacity: 0;
+  animation: fadeInBody 1s ease-out forwards;
+}
+
+@keyframes fadeInBody {
+  to {
+    opacity: 1;
+  }
+}
+/* MISION Y VISION */
+.enfoques {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  padding: 4rem 2rem;
+  background-color: transparent;
+}
+
+/* Bloques alineados horizontalmente */
+.bloque-enfoque {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Para que en pantallas pequeñas se acomoden verticalmente */
+@media (max-width: 768px) {
+  .bloque-enfoque {
+    flex-direction: column;
+  }
+}
+
+/* Imagen decorativa */
+.decoracion {
+  max-width: 450px;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Sombra opcional */
+}
+
+
+/* Estilo caja misión */
+.pintura-curva {
+  background: linear-gradient(135deg, #ecdbcc, #db9f6d);
+  padding: 3rem; /* Aumentado */
+  color: rgb(0, 0, 0);
+  flex: 1;
+  text-align: center;
+  border-radius: 70% 30% 60% 40% / 60% 40% 70% 30%;
+  transition: transform 0.3s ease;
+  font-size: 1.2rem; /* Aumentado */
+  
+}
+
+/* Estilo caja visión */
+.pintura-curva,
+.pintura-curva-alt {
+  background: linear-gradient(135deg, #db9f6d, #ecdbcc);
+  padding: 3rem; /* Aumentado */
+  color: rgb(0, 0, 0);
+  flex: 1;
+  text-align: center;
+  border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+  transition: transform 0.3s ease;
+  font-size: 1.2rem; /* Aumentado */
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.5; /* Menos espaciado entre líneas */
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.35);
+}
+.pintura-curva h2,
+.pintura-curva-alt h2 {
+  font-size: 2.2rem; /* Más grande */
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+/* Párrafos */
+.pintura-curva p,
+.pintura-curva-alt p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.pintura-curva,
+.pintura-curva-alt {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); /* Sombra suave y amplia */
+}
+/* Para permitir más espacio horizontal */
+.bloque-enfoque {
+  max-width: 1300px; /* Más ancho */
+}
+
+/*------------------FOOTER-----------------*/
+.footer {
+  background-color: #ecdbcc;
+  color: #000000;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+  margin: 0 12px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: red;
+}

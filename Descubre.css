@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  margin: 0; /* Quita márgenes por defecto */
+  background-color: #0c2837; /* fondo azul oscuro translúcido */
+  justify-content: center; /* Centra horizontalmente */
+}
+
+/* HEADER */
+header {
+  background-color: #ecdbcc;
+  color: #111;
+  padding: 10px 30px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header.scroll-activo {
+  background-color: #ecdbcc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* CONTENIDO HEADER */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-stratum {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+  display: flex;
+  gap: 30px;
+}
+
+.navegacion a {
+  position: relative;
+  color: #111;
+  background: none;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+.navegacion a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #111;
+  transition: width 0.3s ease;
+}
+.navegacion a:hover {
+  color: #ff0000;
+}
+.navegacion a:hover::after {
+  width: 100%;
+}
+body {
+  opacity: 0;
+  animation: fadeInBody 1s ease-out forwards;
+}
+@keyframes fadeInBody {
+  to {
+    opacity: 1;
+  }
+}
+/* ----------------CURSOS---------------- */
+.cursos {
+  position: relative;
+  z-index: 1;
+  padding-top: 100px; /* ajustá este valor según la altura de tu header */
+}
+/* ----------------PSICOLOGIA---------------- */
+.psicologico {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 300px; /* altura mínima para que se note el centrado */
+  background-color: #f7cbb3;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px;
+  position: relative;
+  z-index: 1;
+}
+/* ------------------DIGITAL---------------- */
+.digital {
+  display: flex;
+  flex-direction: row-reverse; /* Imagen a la derecha */
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f7cbb3;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px;
+  gap: 2rem;
+}
+.digital .imagen2 {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ------------------ECONOMIA---------------- */
+.economia {
+  display: flex;
+  flex-direction: row; /* Imagen a la izquierda */
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f7cbb3;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px;
+  gap: 2rem;
+}
+.economia .imagen3 {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+/* ------------------IDIOMAS---------------- */
+.idiomas {
+  display: flex;
+  flex-direction: row-reverse; /* Imagen a la derecha */
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f7cbb3;
+  padding: 2rem;
+  margin: 2rem auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 1200px;
+  gap: 2rem;
+}
+.idiomas .imagen4 {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+}
+/* ------------------imagenes boton--------------- */
+.digital img,
+.psicologico img,
+.economia img,
+.idiomas img {
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.742);
+  transition: transform 0.3s ease, box-shadow 0.5s ease;
+  cursor: pointer;
+}
+.digital img:hover,
+.psicologico img:hover,
+.economia img:hover,
+.idiomas img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(255, 225, 0, 0.977);
+}
+/*-------------- TEXTO------------ */
+.contenido-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  font-family: 'Poppins', sans-serif;
+  background-color: #ffffffcc; /* blanco semi-transparente */
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  color: #333;
+  min-height: 250px;
+}
+.contenido-texto h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-decoration: underline;
+  font-weight: 700;
+  color: #db851b;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1px;
+}
+.contenido-texto p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #444343;
+}
+/* -------------FOOTER------------- */
+.footer {
+  background-color: #ecdbcc;
+  color: #000000;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+  margin: 0 12px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: red;
+}

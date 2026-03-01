@@ -1,0 +1,382 @@
+body {
+    opacity: 0;
+    animation: fadeInBody 1s ease-out forwards;
+  }
+  
+  @keyframes fadeInBody {
+    to {
+      opacity: 1;
+    }
+  }
+  /* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body, html {
+    height: 100%;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    margin: 0; /* Quita márgenes por defecto */
+    background-color: #0c2837; /* fondo azul oscuro translúcido */
+    justify-content: center; /* Centra horizontalmente */
+  }
+  
+  header {
+    background-color: #ecdbcc;
+    color: #111;
+    padding: 10px 30px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  header.scroll-activo {
+    background-color: #fff5ec;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* CONTENIDO HEADER */
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo-stratum {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+  }
+  
+  /* NAVEGACIÓN */
+  .navegacion {
+    display: flex;
+    gap: 30px;
+  }
+  
+  .navegacion a {
+    position: relative;
+    color: #111;
+    background: none;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+  }
+  
+  .navegacion a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #111;
+    transition: width 0.3s ease;
+  }
+  
+  .navegacion a:hover {
+    color: #ff0000;
+  }
+  
+  .navegacion a:hover::after {
+    width: 100%;
+  }
+  .afiliaciones {
+    width: 100%;
+    min-height: 200px;          /* altura de la franja */
+    display: flex;
+    justify-content: center;    /* centro horizontal */
+    align-items: center;        /* centro vertical */
+    background-color: #ecdbcc; /* fondo suave, pon el color que quieras */
+    font-weight: 900;
+    color: #222;
+    margin-top: 200px;           /* separacion desde lo que viene arriba */
+    box-sizing: border-box;
+    padding: 0 20px;            /* espacio lateral */
+    text-align: center;
+    padding-bottom: 0;   /* Elimina padding inferior */
+  }
+  .afiliaciones h2.vox {
+    font-size: 75px;   /* tamaño del texto */
+    font-family: 'Georgia', serif;
+    font-weight: 900;
+    color: #222;
+    margin: 0;          /* elimina margenes del h2 para evitar espacios extras */
+    line-height: 1.1;   /* opcional para controlar interlineado */
+  }
+  /*img*/
+.imagenes-verticales {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* sin espacio entre imágenes */
+  padding-top: 0;
+}
+
+.bloque-imagen {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;       /* ocupa el 100% del ancho del viewport */
+  height: 100vh;      /* ocupa toda la altura visible si quieres tipo fondo */
+  border-radius: 0;   /* sin bordes redondeados */
+}
+
+.bloque-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.overlay a {
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 12px 24px;
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.overlay a:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.bloque-imagen:hover img {
+  transform: scale(1.05);
+  opacity: 0.7;
+}
+
+.bloque-imagen:hover .overlay {
+  opacity: 1;
+}
+/*seccion proyecto muestras*/
+/* CONTENEDOR PRINCIPAL */
+.Aliance .container {
+  background: linear-gradient(135deg, #f0f3f7, #dfe4ea);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  max-width: 1100px;
+  margin: 40px auto;
+  box-sizing: border-box;
+}
+
+/* LAYOUT INTERNO: VIDEO + INFO DERECHA */
+.Aliance .logos {
+  display: flex;
+  flex-wrap: nowrap;        /* evitar que el texto baje */
+  gap: 40px;
+  max-width: 1280px;        /* o el máximo que quieras para que quepa todo */
+  margin: 0 auto;           /* centrar el contenedor */
+  align-items: center;
+  justify-content: center;
+}
+/* VIDEO MEDIANO, CENTRADO VERTICALMENTE */
+.Aliance .container {
+  background: linear-gradient(135deg, #f7cbb3, #f7cbb3);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 100px 150px;       /* Aumenta padding vertical */
+  max-width: 1400px;
+  margin: 60px auto;
+  box-sizing: border-box;
+  min-height: 500px;        /* Altura mínima para más espacio vertical */
+}
+/* BLOQUE DERECHO: TÍTULO, TEXTO, LOGO */
+.Aliance .content-right {
+  flex: 1 1 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+/* ESTILO DEL TÍTULO */
+.Aliance .title {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ff9214; /* azul oscuro elegante */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  border-bottom: 4px solid #f1b611; /* borde azul más brillante */
+  padding-bottom: 8px;
+  max-width: 320px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+.Aliance .description {
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 1.3rem;
+  color: #333333;
+  line-height: 1.9;
+  font-weight: 500;
+  max-width: 320px;
+  margin-bottom: 28px;
+  letter-spacing: 0.4px;
+  text-shadow: 0.5px 0.5px 0.7px rgba(0,0,0,0.05);
+}
+/* LOGO DEBAJO DEL TEXTO */
+.Aliance .human {
+  width: 90px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+.Aliance .video-container {
+  flex: 0 0 720px;          /* ancho fijo para video */
+  max-width: 720px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9bd6aea;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 20px;
+   box-shadow: 5px 5px 90px 9px rgba(221, 95, 12, 0.983); /* sombra azul elegante */
+
+}
+.Aliance .video-container video {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #111;
+  object-fit: cover;
+}
+/*Izquierda*/
+.Aliance2 .container2 {
+  background: linear-gradient(135deg, #f7cbb3, #f7cbb3);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 100px 150px;       /* Igual al otro */
+  max-width: 1400px;
+  margin: 60px auto;
+  box-sizing: border-box;
+  min-height: 500px;          /* Igual al otro */
+}
+
+.Aliance2 .logos2 {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 40px;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+/* CONTENIDO IZQUIERDO (texto, título, logo) */
+.Aliance2 .content-left2 {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* TITULO */
+.Aliance2 .title2 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ff9214;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  border-bottom: 4px solid #f9bd6aea;
+  padding-bottom: 8px;
+  max-width: 320px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* DESCRIPCIÓN */
+.Aliance2 .description2 {
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-size: 1.3rem;
+  color: #333333;
+  line-height: 1.9;
+  font-weight: 500;
+  max-width: 320px;
+  margin-bottom: 28px;
+  letter-spacing: 0.4px;
+  text-shadow: 0.5px 0.5px 0.7px rgba(0,0,0,0.05);
+}
+
+/* LOGO */
+.Aliance2 .human2 {
+  width: 250px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
+}
+
+/* VIDEO A LA DERECHA */
+.Aliance2 .video-container2 {
+  flex: 0 0 720px;
+  max-width: 720px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9bd6aea;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 20px;
+  box-shadow: 5px 5px 90px 9px rgba(221, 95, 12, 0.983); /* sombra azul elegante */
+}
+
+.Aliance2 .video-container2 video {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #111;
+  object-fit: cover;
+}
+/* FOOTER */
+.footer {
+  background-color: #ecdbcc;
+  color: #000000;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+  margin: 0 12px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: red;
+}

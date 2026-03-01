@@ -1,0 +1,128 @@
+body {
+    opacity: 0;
+    animation: fadeInBody 1s ease-out forwards;
+  }
+  
+  @keyframes fadeInBody {
+    to {
+      opacity: 1;
+    }
+  }
+  /* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+  
+  header {
+    background-color: #ecdbcc;
+    color: #111;
+    padding: 10px 30px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  header.scroll-activo {
+    background-color: #fff5ec;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* CONTENIDO HEADER */
+.header-content {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+}
+.logo-stratum {
+    height: 100px;
+    width: auto;
+    object-fit: contain;
+  } 
+/* NAVEGACIÓN */
+.navegacion {
+    display: flex;
+    gap: 30px;
+}
+.navegacion a {
+    position: relative;
+    color: #111;
+    background: none;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+} 
+.navegacion a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #111;
+    transition: width 0.3s ease;
+}
+.navegacion a:hover {
+    color: #ff0000;
+}
+.navegacion a:hover::after {
+    width: 100%;
+}
+/* --------COMING SOON--------- */
+.unico {
+    height: 100vh;
+    display: flex;
+    justify-content: center;     /* centra horizontal */
+    align-items: center;         /* centra vertical */
+    flex-direction: column;      /* pone imagen arriba y texto debajo */
+    background-color: white;
+    text-align: center;
+}
+.coming-soon img {
+    width: 250px;
+    height: auto;
+    margin-bottom: 20px; /* separa del texto */
+}
+.text-unique h2 {
+    font-size: 3rem;
+    font-weight: bold;
+    color: black;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+}
+/* -----------FOOTER--------- */
+.footer {
+  background-color: #ecdbcc;
+  color: #000000;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.social-icons a {
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+  margin: 0 12px;
+  transition: color 0.3s ease;
+}
+.social-icons a:hover {
+  color: red;
+}
